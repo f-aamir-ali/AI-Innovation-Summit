@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { DETAILS_PDF_URL, REGISTER_URL } from '../constants/links';
+import { DETAILS_PDF_URL, RECAP_URL } from '../constants/links';
 
 const Hero = () => {
   const containerRef = useRef(null);
@@ -51,12 +51,10 @@ const Hero = () => {
 
         <div className="hero-element mt-12 flex flex-col md:flex-row items-center gap-4">
           <a
-            href={REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={RECAP_URL}
             className="button-lift px-10 py-4 rounded-full glass-3d-primary text-white font-fredoka font-bold tracking-wider text-lg"
           >
-            Register Now
+            See the 2026 Recap
           </a>
 
           <a

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Mail } from 'lucide-react';
-import { DETAILS_PDF_URL, REGISTER_URL } from '../constants/links';
+import { DETAILS_PDF_URL, RECAP_URL } from '../constants/links';
 
 const Footer = () => {
   return (
@@ -60,12 +60,10 @@ const Footer = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
             <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={RECAP_URL}
               className="button-lift px-8 py-3 rounded-full glass-3d-primary text-white font-fredoka tracking-wider text-sm text-center"
             >
-              Register
+              2026 Recap
             </a>
             <a
               href={DETAILS_PDF_URL}

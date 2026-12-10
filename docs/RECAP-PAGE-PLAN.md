@@ -1,6 +1,10 @@
 # Recap page plan (v2)
 
-Status (2026-12-09): v2 plan, waiting on Aamir's answers on organizers + winners. Nothing built yet.
+Status (2026-12-09): BUILT on branch `recap-page` (not live). Waiting on Aamir's OK to merge to `main` (merge = live).
+
+Aamir's later calls (2026-12-09): minimal proof only. No winners section. Organizers: name + role only, no tasks, hours or cards. No case-study wording or stories. Team is 11. Addy = Aarav Dadwal, Mohammed = Muhammad Narejo, Josh has no last name, Aarin Saini.
+
+The sections below are the v2 proposal; the built page is the trimmed version in `src/recap/` (numbers in `src/recap/data.js` and `Recap.jsx`).
 
 ## Decisions (from Aamir, 2026-12-09)
 - New page at `/recap`, opened from a footer button. Bento grid layout, light theme (refs: orange bento, Givingli pastel bento, "Modern Minimal" soft white UI).
