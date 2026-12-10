@@ -1,9 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DETAILS_PDF_URL, REGISTER_URL } from '../constants/links';
+import { Menu, X } from 'lucide-react';
+import { DETAILS_PDF_URL, RECAP_URL } from '../constants/links';
+
+const NAV_ITEMS = [
+  { name: 'Perks', id: 'perks', visibility: 'inline-flex' },
+  { name: 'Mission', id: 'mission', visibility: 'hidden min-[590px]:inline-flex' },
+  { name: 'Schedule', id: 'schedule', visibility: 'hidden min-[720px]:inline-flex' },
+  { name: 'Speaker', id: 'roster', visibility: 'hidden min-[860px]:inline-flex' },
+  { name: 'Clubs', id: 'network', visibility: 'hidden min-[980px]:inline-flex' },
+  { name: 'FAQ', id: 'faq', visibility: 'hidden min-[1080px]:inline-flex' }
+];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
@@ -18,6 +29,7 @@ const Navbar = () => {
 
   const handleSectionClick = (event, id) => {
     event.preventDefault();
+    setMenuOpen(false);
     const section = document.getElementById(id);
 
     if (!section) return;
@@ -53,14 +65,7 @@ const Navbar = () => {
       </div>
 
       <div className="hidden min-w-0 flex-1 items-center justify-evenly px-3 min-[520px]:flex min-[760px]:px-5 min-[900px]:px-6 xl:px-8">
-        {[
-          { name: 'Perks', id: 'perks', visibility: 'inline-flex' },
-          { name: 'Mission', id: 'mission', visibility: 'hidden min-[590px]:inline-flex' },
-          { name: 'Schedule', id: 'schedule', visibility: 'hidden min-[720px]:inline-flex' },
-          { name: 'Speaker', id: 'roster', visibility: 'hidden min-[860px]:inline-flex' },
-          { name: 'Clubs', id: 'network', visibility: 'hidden min-[980px]:inline-flex' },
-          { name: 'FAQ', id: 'faq', visibility: 'hidden min-[1080px]:inline-flex' }
-        ].map((item) => (
+        {NAV_ITEMS.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
@@ -73,14 +78,12 @@ const Navbar = () => {
         ))}
       </div>
 
-      <div className="flex w-[112px] shrink-0 items-center justify-end gap-2 sm:w-[128px] min-[760px]:w-auto sm:gap-3 lg:gap-4">
+      <div className="flex w-auto shrink-0 items-center justify-end gap-2 sm:gap-3 lg:gap-4">
         <a
-          href={REGISTER_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="button-lift relative group overflow-hidden px-5 py-2.5 sm:px-7 sm:py-3 rounded-full font-fredoka tracking-wider text-sm glass-3d-primary text-white"
+          href={RECAP_URL}
+          className="button-lift relative group overflow-hidden whitespace-nowrap px-5 py-2.5 sm:px-7 sm:py-3 rounded-full font-fredoka tracking-wider text-sm glass-3d-primary text-white"
         >
-          <span className="relative z-10">Register</span>
+          <span className="relative z-10">2026 Recap</span>
         </a>
 
         <a
@@ -91,7 +94,40 @@ const Navbar = () => {
         >
           More Details
         </a>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="min-[1080px]:hidden flex items-center justify-center w-11 h-11 shrink-0 rounded-full glass-3d-card text-white"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
+
+      {menuOpen && (
+        <div className="min-[1080px]:hidden absolute top-full left-0 right-0 mt-3 rounded-3xl glass-3d-card bg-[#162032]/95 backdrop-blur-xl p-3 flex flex-col">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(event) => handleSectionClick(event, item.id)}
+              className="px-4 py-3 rounded-2xl text-white/85 hover:bg-white/10 font-bold uppercase tracking-[0.08em] text-sm"
+            >
+              {item.name}
+            </a>
+          ))}
+          <a
+            href={DETAILS_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-3 rounded-2xl text-white/85 hover:bg-white/10 font-bold uppercase tracking-[0.08em] text-sm"
+          >
+            More Details
+          </a>
+        </div>
+      )}
     </nav>
   );
 };
