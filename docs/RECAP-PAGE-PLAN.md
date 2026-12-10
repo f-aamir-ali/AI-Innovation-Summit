@@ -1,6 +1,6 @@
 # Recap page plan (v2)
 
-Status (2026-12-09): BUILT on branch `recap-page` (not live). Waiting on Aamir's OK to merge to `main` (merge = live).
+Status (2026-12-10): LIVE at surreyaisummit.vercel.app/recap (merged to main). Scholarships shown as worth $1,880 total (Aamir). Aamir shown as Co-Founder & Lead Organizer on this site.
 
 Aamir's later calls (2026-12-09): minimal proof only. No winners section. Organizers: name + role only, no tasks, hours or cards. No case-study wording or stories. Team is 11. Addy = Aarav Dadwal, Mohammed = Muhammad Narejo, Josh has no last name, Aarin Saini.
 

@@ -191,7 +191,7 @@ export default function Recap() {
               ))}
             </div>
           </div>
-          <Stat tone="pink" value="2" label="scholarships" sub="from Generation AI" d={120} />
+          <Stat tone="pink" value="2" label="scholarships" sub="Worth $1,880, from Generation AI" d={120} />
           <Stat tone="white" value="6" label="volunteer hours" sub="for every participant" d={180} />
         </div>
 
@@ -414,7 +414,12 @@ function GroupLightbox({ onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
   }, [onClose]);
   return (
     <div

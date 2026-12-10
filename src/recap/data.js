@@ -6,7 +6,7 @@ export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/fpss_ai.club/';
 export const CONTACT_EMAIL = 'fpssaiclub@gmail.com';
 
 export const ORGANIZERS = [
-  { name: 'F. Aamir Ali', role: 'Lead Organizer' },
+  { name: 'F. Aamir Ali', role: 'Co-Founder & Lead Organizer' },
   { name: 'Yuvraj Bains', role: 'Co-Founder' },
   { name: 'Aaradhya Yeginwar', role: 'Operations Lead' },
   { name: 'Aarav Dadwal', role: 'Technology Lead' },
